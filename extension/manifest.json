@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Flag Translator",
+  "version": "5.0.0",
+  "description": "Translate WhatsApp Web messages by reacting with a language flag.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://libretranslate.de/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "WhatsApp Flag Translator"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "css": [
+        "src/content.css"
+      ]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "whatsapp-flag-translator@mythicavalon",
+      "strict_min_version": "128.0"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  }
+}
