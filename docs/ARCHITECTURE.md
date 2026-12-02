@@ -1,6 +1,6 @@
 # Architecture
 
-Manifest V3 extension without a background worker or build pipeline. Popup and content script share the translatorSettings storage object. The core module contains independently testable utilities.
+Manifest V3 extension without a build pipeline. The popup and content script share the translatorSettings storage object. The background context imports the shared core module and performs cross-origin provider requests using declared host permissions. Content scripts communicate with it through runtime messages. Chromium uses a service worker; Firefox loads the same handler as a non-persistent background script.
 
 A reaction must be inside a recognised WhatsApp message container. The extension never selects nearby siblings, the last visible message, or a proximity-based fallback. If the ancestor relationship is unavailable, it ignores the reaction. One MutationObserver watches the current message panel (or main/body fallback), processes added element subtrees, coalesces scans, and disconnects on pagehide.
 

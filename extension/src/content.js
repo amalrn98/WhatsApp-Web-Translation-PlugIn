@@ -36,7 +36,7 @@ async function processReaction(reaction){
  if(cached){processed.set(reaction,key);renderBubble(message,cached,flag,false);return;}
  const controller=new AbortController();pending.set(reaction,controller);
  try{
-  const result=await C.translate(source,target,{signal:controller.signal});
+  const response=await api.runtime.sendMessage({action:"translate",text:source,target});if(!response||response.ok!==true)throw Error(response&&response.error||"Translation service unavailable.");const result=response.translation;
   if(!message.isConnected||!reaction.isConnected)return;
   processed.set(reaction,key);
   if(settings.cacheTranslations)cache.set(key,result);

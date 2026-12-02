@@ -17,7 +17,7 @@ Translate WhatsApp Web messages by reacting with a supported language flag. The 
 1. Clone or download this repository.
 2. Open chrome://extensions in Chromium, or about:debugging#/runtime/this-firefox in Firefox.
 3. Enable developer mode in Chromium, or choose Load Temporary Add-on in Firefox.
-4. Load the extension/ directory (select manifest.json in Firefox).
+4. Load `extension/` in Chromium. For Firefox, load `extension/manifest.firefox.json` using Load Temporary Add-on.
 5. Open or refresh https://web.whatsapp.com/.
 
 ## Use
@@ -41,6 +41,9 @@ Requires Node.js 20 or newer. Run npm test. No dependency installation is requir
 - extension/popup/: settings interface.
 - tests/: automated tests.
 - docs/: architecture and privacy notes.
+
+## Browser support
+The Chromium package uses a Manifest V3 service worker to make cross-origin translation requests with declared host permissions. Firefox uses `manifest.firefox.json` with its MV3 background-script format. The two manifests share the same source files.
 
 ## Compatibility
 WhatsApp Web has no stable public DOM API for reactions. Its markup can change without notice. The extension deliberately fails closed when it cannot identify the exact owning message. Unit tests do not replace manual testing in current Chromium and Firefox releases. Validate incoming and outgoing messages, multiple reactions, chat switching, long and multilingual messages, provider outages, and navigation before publishing.
