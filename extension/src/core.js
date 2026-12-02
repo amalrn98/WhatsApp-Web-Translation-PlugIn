@@ -5,7 +5,7 @@ const MESSAGE_SELECTORS=['[data-testid="msg-container"]','[data-testid="message-
 const normalizeText=v=>String(v==null?"":v).replace(/\s+/g," ").trim();
 function extractFlag(v){const m=String(v||"").match(/[\u{1F1E6}-\u{1F1FF}]{2}/u);return m?m[0]:null;}
 const languageForFlag=f=>FLAG_TO_LANGUAGE[f]||null,cacheKey=(t,l)=>l+":"+normalizeText(t);
-function isUsableTranslation(s,t){if(typeof t!=="string")return false;const v=normalizeText(t);return !!v&&v!==normalizeText(s)&&!(/^\[(demo|error|failed|translation unavailable)\]/i).test(v);}
+function isUsableTranslation(s,t){if(typeof t!=="string")return false;const v=normalizeText(t);return !!v&&!(/^\[(demo|error|failed|translation unavailable)\]/i).test(v);}
 function findMessageContainer(r){if(!r||typeof r.closest!=="function")return null;for(const s of MESSAGE_SELECTORS){const m=r.closest(s);if(m)return m;}return null;}
 function extractMessageText(m){if(!m||!m.querySelectorAll)return "";return normalizeText(Array.from(m.querySelectorAll('[data-testid="selectable-text"],.selectable-text')).filter(n=>!n.closest(".wft-translation")).map(n=>normalizeText(n.textContent)).filter(Boolean).join(" "));}
 function clamp(v,min,max,d){const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):d;}

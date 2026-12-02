@@ -4,7 +4,7 @@
 
 Translate WhatsApp Web messages by reacting with a supported language flag. The extension detects the reaction, resolves its target language, and displays the translation alongside the original message.
 
-**Maintainer:** Amal Nair · Discord: [@mythicavalon](https://discord.com/users/mythicavalon)
+**Maintainer:** Amal Nair · Discord: @mythicavalon
 
 ## Project status
 
