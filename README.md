@@ -1,100 +1,49 @@
-# WhatsApp Flag Translator v4.0.2
+# WhatsApp Flag Translator
 
-🎯 **Translate WhatsApp messages instantly by reacting with flag emojis**
+Translate WhatsApp Web messages by reacting with a supported language flag. The extension detects the reaction, resolves its target language, and displays the translation alongside the original message.
 
-A clean, reliable Firefox/Chrome browser extension that detects flag emoji reactions on WhatsApp Web messages and displays instant translations using MyMemory API.
+**Maintainer:** Amal Nair · Discord: [@mythicavalon](https://discord.com/users/mythicavalon)
 
-## ✨ Features
+## Features
+- Flag-reaction translation with conservative message association.
+- LibreTranslate with MyMemory fallback.
+- Failed translations are errors, never fabricated translations.
+- Bounded in-memory LRU cache.
+- Centralised settings shared by popup and content script.
+- Manifest V3, no build step or runtime dependencies.
+- Automated Node.js unit tests.
 
-- 🎯 **One-click translation** - React with any flag emoji to translate messages
-- 🌍 **45+ languages supported** - From 🇺🇸 English to 🇯🇵 Japanese to 🇸🇦 Arabic
-- 🆓 **Completely FREE** - Uses open-source LibreTranslate API
-- 🛡️ **Privacy-focused** - No data collection, works offline-first
-- 💨 **Lightning fast** - Instant translations with smart caching
-- 🎨 **Beautiful UI** - Elegant translation bubbles with smooth animations
-- 🔧 **Robust fallbacks** - Multiple API instances + Google Translate backup
+## Install
+1. Clone or download this repository.
+2. Open chrome://extensions in Chromium, or about:debugging#/runtime/this-firefox in Firefox.
+3. Enable developer mode in Chromium, or choose Load Temporary Add-on in Firefox.
+4. Load the extension/ directory (select manifest.json in Firefox).
+5. Open or refresh https://web.whatsapp.com/.
 
-## 🚀 Quick Start
+## Use
+React to a message with a supported flag. The extension translates that message into the language associated with the flag. If it cannot confidently identify the owning message, it ignores the reaction rather than guessing.
 
-### Installation
-1. **Download** `whatsapp-flag-translator-v4.0.2.zip`
-2. **Extract** the ZIP file
-3. **Open Firefox** → `about:debugging` → "This Firefox"
-4. **Click** "Load Temporary Add-on"
-5. **Select** `manifest.json` from the extracted folder
-6. **Go to** WhatsApp Web
+## Supported flags
+🇺🇸 🇬🇧 English · 🇪🇸 Spanish · 🇫🇷 French · 🇩🇪 German · 🇮🇹 Italian · 🇵🇹 Portuguese · 🇧🇷 Brazilian Portuguese · 🇷🇺 Russian · 🇯🇵 Japanese · 🇰🇷 Korean · 🇨🇳 Chinese · 🇳🇱 Dutch · 🇸🇪 Swedish · 🇳🇴 Norwegian · 🇩🇰 Danish · 🇫🇮 Finnish · 🇵🇱 Polish · 🇨🇿 Czech · 🇸🇰 Slovak · 🇭🇺 Hungarian · 🇬🇷 Greek · 🇹🇷 Turkish · 🇮🇳 Hindi · 🇹🇭 Thai · 🇻🇳 Vietnamese · 🇮🇩 Indonesian · 🇲🇾 Malay · 🇵🇭 Filipino · 🇸🇦 🇦🇪 🇪🇬 Arabic · 🇮🇱 Hebrew · 🇺🇦 Ukrainian · 🇷🇴 Romanian · 🇧🇬 Bulgarian · 🇭🇷 Croatian · 🇸🇮 Slovenian · 🇱🇹 Lithuanian · 🇱🇻 Latvian · 🇪🇪 Estonian.
 
-### Usage
-1. **Open** any WhatsApp conversation
-2. **React** to a message with a flag emoji (🇺🇸, 🇪🇸, 🇫🇷, etc.)
-3. **Watch** the translation appear in a beautiful bubble!
+## Privacy
+A translation request sends the selected message text to an external provider. The implementation tries a public LibreTranslate instance and then MyMemory. Provider availability, rate limits, retention, and terms are controlled by those providers. Do not use this extension for confidential or sensitive conversations unless you accept that disclosure. No message history is uploaded proactively. Results are cached only in page memory.
 
-## 🌍 Supported Languages
+## Settings
+The popup controls duration, bubble scale, auto-hide, flag visibility, session caching, and debug logging. Settings use the single translatorSettings storage key.
 
-🇺🇸 English • 🇪🇸 Spanish • 🇫🇷 French • 🇩🇪 German • 🇮🇹 Italian • 🇵🇹 Portuguese • 🇷🇺 Russian • 🇯🇵 Japanese • 🇰🇷 Korean • 🇨🇳 Chinese • 🇳🇱 Dutch • 🇸🇪 Swedish • 🇳🇴 Norwegian • 🇩🇰 Danish • 🇫🇮 Finnish • 🇵🇱 Polish • 🇨🇿 Czech • 🇸🇰 Slovak • 🇭🇺 Hungarian • 🇬🇷 Greek • 🇹🇷 Turkish • 🇧🇷 Brazilian Portuguese • 🇦🇷 Argentinian Spanish • 🇲🇽 Mexican Spanish • 🇮🇳 Hindi • 🇹🇭 Thai • 🇻🇳 Vietnamese • 🇮🇩 Indonesian • 🇲🇾 Malay • 🇵🇭 Filipino • 🇸🇦 Arabic • 🇦🇪 Arabic (UAE) • 🇪🇬 Arabic (Egypt) • 🇮🇱 Hebrew • 🇺🇦 Ukrainian • 🇷🇴 Romanian • 🇧🇬 Bulgarian • 🇭🇷 Croatian • 🇸🇮 Slovenian • 🇱🇹 Lithuanian • 🇱🇻 Latvian • 🇪🇪 Estonian
+## Development
+Requires Node.js 20 or newer. Run npm test. No dependency installation is required.
 
-## 🛠️ Debug Tools
+## Layout
+- extension/manifest.json: Manifest V3 configuration.
+- extension/src/: core logic and WhatsApp DOM adapter.
+- extension/popup/: settings interface.
+- tests/: automated tests.
+- docs/: architecture and privacy notes.
 
-Open browser console on WhatsApp Web and try:
+## Compatibility
+WhatsApp Web has no stable public DOM API for reactions. Its markup can change without notice. The extension deliberately fails closed when it cannot identify the exact owning message. Unit tests do not replace manual testing in current Chromium and Firefox releases. Validate incoming and outgoing messages, multiple reactions, chat switching, long and multilingual messages, provider outages, and navigation before publishing.
 
-```javascript
-// Find all flag emojis on the page
-findAllFlags()
-
-// Debug a specific reaction element
-debugReactionElement(element)
-
-// Access the core translator instance
-translatorCore
-
-// Manually restart the extension
-restartTranslator()
-```
-
-## 🔧 Technical Details
-
-### Architecture
-- **Clean v4.0.1 codebase** with enhanced API reliability
-- **3 LibreTranslate instances** + Google Translate fallback + demo fallback
-- **5 message detection strategies** for maximum compatibility
-- **CSP compliant** - No inline scripts or unsafe evaluations
-- **Progressive initialization** with visual feedback
-
-### Files
-- `whatsapp-flag-translator-v4.0/` - Source code folder
-- `whatsapp-flag-translator-v4.0.2.zip` - Ready-to-install extension
-
-## 🎉 What's New in v4.0.2
-
-### 🌐 **NEW: MyMemory API Integration**
-- **Completely FREE** - No signup, no credit card required
-- **1000 characters/day** - Plenty for personal use
-- **High reliability** - Professional translation service
-- **Better success rate** - Much more reliable than LibreTranslate instances
-
-### 🔄 **Enhanced Translation Chain**
-- **LibreTranslate** (3 instances) → **MyMemory API** → **Google Translate** → **Demo fallback**
-- **Higher success rate** - Real translations instead of demo messages
-- **Better error handling** - Graceful fallbacks between services
-- **No CORS issues** - MyMemory designed for web applications
-
-### 🏗️ **Clean Architecture (v4.0+)**
-- **Fresh codebase** - Complete rewrite with best practices
-- **Modular design** - Clear separation of concerns
-- **Enhanced debugging** - Comprehensive logging and debug functions
-- **Visual feedback** - Beautiful animated loading banners
-
-## 📄 License
-
-MIT License - Feel free to use, modify, and distribute.
-
-## 🆘 Support
-
-1. **Check console** for error messages (F12 → Console)
-2. **Try debug commands** listed above
-3. **Refresh WhatsApp Web** page
-4. **Restart extension** using `restartTranslator()`
-
----
-
-**Made with ❤️ for seamless global communication on WhatsApp Web**
+## License
+Copyright (C) 2026 Amal Nair. Licensed under GNU GPL version 3 or (at your option) any later version. See LICENSE and https://www.gnu.org/licenses/gpl-3.0.html.

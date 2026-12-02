@@ -1,0 +1,13 @@
+{
+  "name": "whatsapp-flag-translator",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Translate WhatsApp Web messages using flag emoji reactions.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
