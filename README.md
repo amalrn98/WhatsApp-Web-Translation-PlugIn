@@ -8,7 +8,7 @@ Translate WhatsApp Web messages by reacting with a supported language flag. The 
 
 ## Project status
 
-This is a legacy clean-up release. Prefer WhatsApp's built-in translation for ordinary use. The extension remains available for users who want to inspect, fork, or experiment with the original flag-reaction workflow. No compatibility guarantee is made for current WhatsApp Web releases.
+This is a legacy clean-up release (refreshed 2 December 2026). Prefer WhatsApp's built-in translation for ordinary use. The extension remains available for users who want to inspect, fork, or experiment with the original flag-reaction workflow. No compatibility guarantee is made for current WhatsApp Web releases.
 
 ## Features
 - Flag-reaction translation with conservative message association.
