@@ -1,8 +1,14 @@
 # WhatsApp Flag Translator
 
+> **Legacy project:** WhatsApp now provides built-in message translation. This repository is retained for historical reference and maintenance of the independent flag-reaction extension. It is not an official WhatsApp project and is not actively developed as a competing translator. The extension may stop working when WhatsApp Web changes its interface or when third-party translation providers change availability.
+
 Translate WhatsApp Web messages by reacting with a supported language flag. The extension detects the reaction, resolves its target language, and displays the translation alongside the original message.
 
 **Maintainer:** Amal Nair · Discord: [@mythicavalon](https://discord.com/users/mythicavalon)
+
+## Project status
+
+This is a legacy clean-up release. Prefer WhatsApp's built-in translation for ordinary use. The extension remains available for users who want to inspect, fork, or experiment with the original flag-reaction workflow. No compatibility guarantee is made for current WhatsApp Web releases.
 
 ## Features
 - Flag-reaction translation with conservative message association.

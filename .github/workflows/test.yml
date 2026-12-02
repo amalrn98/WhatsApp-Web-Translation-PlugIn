@@ -18,6 +18,9 @@ jobs:
         run: |
           node --check extension/src/core.js
           node --check extension/src/content.js
+          node --check extension/src/background.js
           node --check extension/popup/popup.js
+      - name: Validate extension manifests
+        run: node --test tests/manifest.test.js
       - name: Run unit tests
         run: npm test
