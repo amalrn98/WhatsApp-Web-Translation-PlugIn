@@ -25,7 +25,10 @@
         "src/content.js"
       ],
       "run_at": "document_idle",
-      "all_frames": false
+      "all_frames": false,
+      "css": [
+        "src/content.css"
+      ]
     }
   ],
   "browser_specific_settings": {
